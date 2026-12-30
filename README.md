@@ -1,9 +1,29 @@
-# Costos comerciales de CONNEXA
+# CONNEXA — Costeo y Valorización con Stock 360
 
-Este repositorio contiene el relevamiento validado en producción, testing y
-desarrollo, las decisiones funcionales aprobadas y la arquitectura propuesta para
-incorporar trazabilidad de costos y una posición central de costo neto comercial
-en CONNEXA.
+Este proyecto es un borrador sin implementación, confirmado por el usuario el
+30/12/2026. Contiene relevamientos históricos, propuestas funcionales y técnicas
+y migraciones candidatas que deben revisarse según la evolución de CONNEXA.
+
+El 30/12/2026 el usuario eligió la **alternativa B** de la
+[revisión de alcance](docs/12-revision-alcance-stock360-y-conciliacion.md): dos
+módulos funcionales. `CNX_COSTOS` se ocupa de Costeo y Valorización con Stock 360;
+[CNX_CONCILIACION](../CNX_CONCILIACION/README.md) administra Conciliación de Compras
+y Documentos. La operación existente de recepciones y ajustes con PD se conserva.
+La separación funcional está confirmada; el diseño detallado y su implementación
+siguen pendientes.
+
+## Alcance del proyecto
+
+- Valorización de hechos confirmados por los módulos operativos existentes.
+- Kardex, CPP local y consolidado, tránsito, costo de salida y ajustes económicos.
+- Cierres y reconstrucción histórica, auditoría y reconciliación de cantidades y valores.
+- Stock 360 como vista de cantidades, valores, movimientos, trazabilidad y excepciones.
+- Contrato con Conciliación para aplicar resultados aprobados sin repetir cantidades.
+
+La documentación nueva de documentos, matching, reclamos de NC y expediente de
+compras hacia SAP se mantiene en `CNX_CONCILIACION`. Los documentos y SQL anteriores
+que incluyen esas capacidades se conservan aquí como antecedentes integrales.
+La propiedad técnica de la base comercial adoptada se acordará con Pricing/CORE.
 
 ## Documentos
 
@@ -16,8 +36,9 @@ en CONNEXA.
 - [`docs/07-gobierno-cambios-base-datos.md`](docs/07-gobierno-cambios-base-datos.md): solicitud, revisión y promoción controlada de cambios Flyway por CORE.
 - [`docs/08-especificacion-funcional-cierre-diario.md`](docs/08-especificacion-funcional-cierre-diario.md): comportamiento funcional y criterios de aceptación del cierre diario valorizado.
 - [`docs/09-solicitud-core-cierre-diario.md`](docs/09-solicitud-core-cierre-diario.md): solicitud de cambio preparada para CORE y Arquitectura.
-- [`docs/10-especificacion-funcional-modelo-integral.md`](docs/10-especificacion-funcional-modelo-integral.md): inventario funcional de las 31 tablas propuestas.
+- [`docs/10-especificacion-funcional-modelo-integral.md`](docs/10-especificacion-funcional-modelo-integral.md): inventario funcional histórico; el detalle y las migraciones candidatas enumeran 32 tablas.
 - [`docs/11-frontera-integracion-sap.md`](docs/11-frontera-integracion-sap.md): responsabilidades de CONNEXA y SAP, contratos mínimos y condición para Accounts Payable.
+- [`docs/12-revision-alcance-stock360-y-conciliacion.md`](docs/12-revision-alcance-stock360-y-conciliacion.md): alternativas, recomendación, límites con módulos existentes, Pricing, SGM y SAP, y entregas propuestas.
 - [`sql/V20260901180000__create_cost_management_core.sql`](sql/V20260901180000__create_cost_management_core.sql): núcleo Flyway candidato de Cost Management.
 - [`sql/V20260901190000__create_cost_management_daily_close.sql`](sql/V20260901190000__create_cost_management_daily_close.sql): cierre diario Flyway candidato.
 - [`sql/V20260901200000__create_document_management.sql`](sql/V20260901200000__create_document_management.sql): documentos y OCR Flyway candidato.
@@ -33,11 +54,16 @@ lectura. Las credenciales permanecen en `.env` y no se documentan ni versionan.
 
 ## Estado
 
-Las decisiones funcionales 1 a 21 están aprobadas a nivel conceptual. El DDL
-continúa siendo un borrador no ejecutable hasta cerrar los parámetros operativos,
-el blueprint SAP, los contratos de integración, las pruebas de replay y la
-aprobación técnica/contable. La migración de `accounts_payable` está condicionada
-al fit-gap con SAP para evitar duplicar funciones del ERP.
+No hay implementación de este proyecto. La alternativa B está elegida y existe
+una carpeta dedicada para cada módulo funcional. Los documentos anteriores registran 23
+decisiones conceptuales históricas; su estado no implica ratificación del alcance
+reformulado. El relevamiento de agosto/septiembre no certifica los ambientes actuales.
+
+El SQL y el paquete Flyway son antecedentes candidatos, sin cambios en esta
+revisión. Se debe detallar el alcance elegido, certificar contratos y datos actuales
+y revisar el modelo antes de preparar una entrega para CORE. La conciliación
+operativa puede diseñarse independientemente del ERP; su interfaz productiva con
+SAP requiere acordar responsabilidades, objetos y contratos específicos.
 
 Ningún archivo de este repositorio autoriza por sí mismo cambios en ambientes de
 CONNEXA.

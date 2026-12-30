@@ -1,5 +1,12 @@
 # Especificación de software — Cost Management
 
+> Actualización 30/12/2026: el usuario eligió la alternativa B. Este paquete
+> integral se conserva como antecedente sin implementación. El alcance actual
+> separa Costeo y Valorización con Stock 360 (`CNX_COSTOS`) de
+> [Conciliación de Compras y Documentos](../../../CNX_CONCILIACION/README.md).
+> Sus servicios, pantallas y migraciones deben revisarse conforme a esa división;
+> no constituyen automáticamente la especificación vigente de ambos módulos.
+
 Estado: baseline funcional para diseño técnico  
 Destino: Backoffice Java y Frontend CONNEXA  
 Alcance: costos, Kardex valorizado, cierre diario, documentos, conciliación y solicitudes de NC

@@ -1,14 +1,16 @@
 # Índice de CNX_COSTOS
 
+Decisión actual: **alternativa B elegida el 30/12/2026**. `CNX_COSTOS` administra Costeo y Valorización con Stock 360; [CNX_CONCILIACION](../CNX_CONCILIACION/README.md) administra Conciliación de Compras y Documentos. Véase la [revisión y decisión de alcance](docs/12-revision-alcance-stock360-y-conciliacion.md). Ambos proyectos están sin implementación; las especificaciones anteriores se conservan como antecedentes.
+
 ## 1. Objetivo del repositorio
 
-Este proyecto documenta la propuesta de costos comerciales para CONNEXA, con foco en:
+Este proyecto documenta Costeo y Valorización con Stock 360 para CONNEXA, con foco en:
 
 - trazabilidad de costos
-- costo neto comercial
+- CPP local y consolidado, tránsito y costo histórico de salidas
 - relevamiento comparado entre ambientes
 - kardex valorizado
-- documentos de recepción y conciliación
+- vista integrada Stock 360 e interfaz con Conciliación
 - cierre diario y gobierno de cambios en base de datos
 
 El repositorio funciona como referencia funcional y técnica para la solicitud y preparación de cambios de base, sin reemplazar la aprobación formal de CORE/Arquitectura.
@@ -32,7 +34,8 @@ CNX_COSTOS/
 │   ├── 09-solicitud-core-cierre-diario.md
 │   ├── 10-especificacion-funcional-modelo-integral.md
 │   ├── 11-frontera-integracion-sap.md
-│   └── Modelo_COSTOS_CNX.zip
+│   ├── 12-revision-alcance-stock360-y-conciliacion.md
+│   └── CNX_COSTOS.zip
 ├── sql/
 │   ├── 001_cost_management_draft.sql
 │   ├── V20260901180000__create_cost_management_core.sql
@@ -58,9 +61,11 @@ CNX_COSTOS/
 ### 3.2 Modelado y kardex
 
 - [docs/04-kardex-valorizado.md](docs/04-kardex-valorizado.md): brecha actual y estructura mínima del ledger valorizado.
-- [docs/10-especificacion-funcional-modelo-integral.md](docs/10-especificacion-funcional-modelo-integral.md): inventario funcional de 31 tablas propuestas.
+- [docs/10-especificacion-funcional-modelo-integral.md](docs/10-especificacion-funcional-modelo-integral.md): inventario funcional histórico; el detalle y las migraciones candidatas enumeran 32 tablas.
 
 ### 3.3 Documentos y conciliación
+
+Desarrollo documental vigente del módulo dedicado: [CNX_CONCILIACION](../CNX_CONCILIACION/INDEX.md). Los documentos siguientes son antecedentes del borrador integral.
 
 - [docs/05-documentos-recepcion-y-conciliacion.md](docs/05-documentos-recepcion-y-conciliacion.md): recepción documental, OCR y conciliación de OC, recepción y factura/NC.
 - [docs/11-frontera-integracion-sap.md](docs/11-frontera-integracion-sap.md): límites entre CONNEXA y SAP, contratos mínimos y condición para cuentas por pagar.
@@ -93,16 +98,17 @@ Estos scripts consultan metadatos y agregados, mayormente orientados a validaci�
 ## 5. Cómo navegar el proyecto
 
 1. Empezar por [README.md](README.md) para entender alcance y estado.
-2. Revisar [docs/02-propuesta-modelo-costos.md](docs/02-propuesta-modelo-costos.md) y [docs/10-especificacion-funcional-modelo-integral.md](docs/10-especificacion-funcional-modelo-integral.md) para modelo funcional.
+2. Leer la [decisión de alternativa B](docs/12-revision-alcance-stock360-y-conciliacion.md) y luego revisar [docs/02-propuesta-modelo-costos.md](docs/02-propuesta-modelo-costos.md) y [docs/10-especificacion-funcional-modelo-integral.md](docs/10-especificacion-funcional-modelo-integral.md) como antecedentes del modelo funcional.
 3. Consultar [docs/08-especificacion-funcional-cierre-diario.md](docs/08-especificacion-funcional-cierre-diario.md) y [docs/09-solicitud-core-cierre-diario.md](docs/09-solicitud-core-cierre-diario.md) para operación.
 4. Resolver detalles de la base en [docs/07-gobierno-cambios-base-datos.md](docs/07-gobierno-cambios-base-datos.md) y en la carpeta [sql/](sql/).
 5. Usar los scripts [inspect_*.py](inspect_connexa.py) para validación de metadatos y perfilado.
 
 ## 6. Estado del proyecto
 
-- Decisiones funcionales 1 a 21 aprobadas a nivel conceptual.
-- El DDL sigue siendo borrador no ejecutable hasta cerrar parámetros operativos, contrato SAP y pruebas de replay.
-- La migración de cuentas por pagar depende del fit-gap con SAP.
+- Proyecto sin implementación; alternativa B elegida el 30/12/2026 y detalle de alcance pendiente.
+- Las 23 decisiones históricas no ratifican automáticamente el nuevo alcance.
+- El DDL sigue siendo candidato y requiere revisión según contratos y módulos actuales.
+- La conciliación operativa y la interfaz SAP tienen responsabilidades separadas; la activación de la interfaz depende de su contrato específico.
 - Los cambios en ambientes de CONNEXA deben ejecutarse solo por CORE/Arquitectura y no por este repositorio en sí.
 
 ## 7. Recomendación de uso
